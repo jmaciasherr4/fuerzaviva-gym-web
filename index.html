@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FuerzaViva Gym: planes, entrenadores e inscripción en línea.">
+  <title>FuerzaViva Gym | Entrena con nosotros</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <p class="marca">FuerzaViva Gym</p>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#planes">Planes</a></li>
+        <li><a href="#talleres">Talleres</a></li>
+        <li><a href="#inscripcion">Inscripción</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="portada">
+      <h1>Tu fuerza se construye repetición a repetición</h1>
+      <p>Sala de pesas, clases funcionales y entrenadores que corrigen tu técnica desde el primer día.</p>
+      <a class="boton" href="#inscripcion">Inscribirme</a>
+    </section>
+
+    <section id="planes">
+      <h2>Planes mensuales</h2>
+      <div class="rejilla">
+        <article class="plan basico">
+          <h3>Básico</h3>
+          <p class="precio">$20</p>
+          <p>Sala de pesas y cardio.</p>
+        </article>
+        <article class="plan completo">
+          <h3>Completo</h3>
+          <p class="precio">$30</p>
+          <p>Sala y clases funcionales.</p>
+        </article>
+        <article class="plan personal">
+          <h3>Personalizado</h3>
+          <p class="precio">$50</p>
+          <p>Todo lo anterior y rutina guiada.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="talleres">
+      <h2>Talleres</h2>
+      <p>Datos de demostración obtenidos de la API pública JSONPlaceholder.</p>
+      <button type="button" id="cargar" class="boton">Ver talleres</button>
+      <p><output id="estado"></output></p>
+      <div id="tarjetas" class="rejilla"></div>
+    </section>
+
+    <section id="inscripcion">
+      <h2>Inscripción</h2>
+      <p>Todos los campos son obligatorios, excepto el comentario.</p>
+      <form id="formulario">
+        <label for="nombre">Nombre completo
+          <input type="text" id="nombre" name="nombre" autocomplete="name" minlength="3" required>
+        </label>
+        <label for="correo">Correo electrónico
+          <input type="email" id="correo" name="correo" autocomplete="email" required>
+        </label>
+        <label for="celular">Celular (10 dígitos, empieza con 09)
+          <input type="tel" id="celular" name="celular" autocomplete="tel-national" pattern="09[0-9]{8}" required>
+        </label>
+        <label for="nacimiento">Fecha de nacimiento
+          <input type="date" id="nacimiento" name="nacimiento" autocomplete="bday" min="1930-01-01" max="2012-12-31" required>
+        </label>
+        <label for="peso">Peso en kg
+          <input type="number" id="peso" name="peso" min="30" max="250" step="0.1" required>
+        </label>
+        <label for="plan">Plan
+          <select id="plan" name="plan" required>
+            <option value="">Elige un plan</option>
+            <option>Básico</option>
+            <option>Completo</option>
+            <option>Personalizado</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Horario preferido</legend>
+          <label class="opcion" for="h-manana"><input type="radio" id="h-manana" name="horario" value="mañana" required> Mañana</label>
+          <label class="opcion" for="h-tarde"><input type="radio" id="h-tarde" name="horario" value="tarde"> Tarde</label>
+          <label class="opcion" for="h-noche"><input type="radio" id="h-noche" name="horario" value="noche"> Noche</label>
+        </fieldset>
+        <label for="comentario" class="ancho">Comentario (opcional)
+          <textarea id="comentario" name="comentario" rows="3" maxlength="300"></textarea>
+        </label>
+        <label for="acepto" class="opcion ancho"><input type="checkbox" id="acepto" name="acepto" required> Acepto el reglamento del gimnasio</label>
+        <button type="submit" class="boton ancho">Enviar inscripción</button>
+        <output id="confirmacion" class="ancho"></output>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>FuerzaViva Gym. Proyecto académico, 2026.</p>
+  </footer>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
