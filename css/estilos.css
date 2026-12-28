@@ -1,1 +1,103 @@
+:root {
+  --fondo: #f3f5f7;
+  --superficie: #ffffff;
+  --texto: #16202b;
+  --primario: #1248a8;
+  --sobre-primario: #ffffff;
+  --rojo: #b3261e;
+  --amarillo: #e0a800;
+  --borde: #66707c;
+  --espacio: 1rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #111820;
+    --superficie: #1b2530;
+    --texto: #eef2f6;
+    --primario: #8db8ff;
+    --sobre-primario: #0b1a33;
+    --borde: #8996a5;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  background-color: var(--fondo);
+  color: var(--texto);
+}
+a { color: var(--primario); }
+:focus-visible { outline: 3px solid var(--primario); outline-offset: 3px; }
+.saltar { position: absolute; left: -999rem; }
+.saltar:focus { left: var(--espacio); top: var(--espacio); background-color: var(--superficie); padding: 0.5rem; }
+
+/* Base: móvil */
+.cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--espacio);
+  background-color: var(--superficie);
+  border-bottom: 6px solid var(--rojo);
+}
+.marca { margin: 0; font-size: 1.5rem; font-weight: 800; }
+nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--espacio); margin: 0; padding: 0; list-style: none; }
+nav a { display: inline-block; padding: 0.5rem 0; font-weight: 600; }
+main, footer { max-width: 65rem; margin: 0 auto; padding: var(--espacio); }
+section { padding: 1.5rem 0; }
+h1 { font-size: 2.2rem; line-height: 1.1; font-weight: 900; }
+.boton {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  background-color: var(--primario);
+  color: var(--sobre-primario);
+  cursor: pointer;
+}
+.boton:disabled { cursor: wait; border: 2px dashed var(--sobre-primario); }
+
+.rejilla { display: grid; grid-template-columns: 1fr; gap: var(--espacio); }
+.plan, .tarjeta, form { background-color: var(--superficie); border-radius: 6px; padding: var(--espacio); }
+/* Colores de discos olímpicos */
+.plan { border-left: 12px solid var(--amarillo); }
+.completo { border-left-color: var(--primario); }
+.personal { border-left-color: var(--rojo); }
+.precio { margin: 0; font-size: 2rem; font-weight: 800; }
+.tarjeta { border-top: 6px solid var(--primario); overflow-wrap: anywhere; animation: aparecer 0.4s ease; }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+
+form { display: grid; grid-template-columns: 1fr; gap: var(--espacio); }
+label { display: flex; flex-direction: column; font-weight: 600; }
+input, select, textarea {
+  font: inherit;
+  padding: 0.6rem;
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  background-color: var(--superficie);
+  color: var(--texto);
+}
+fieldset { display: flex; flex-wrap: wrap; gap: var(--espacio); border: 1px solid var(--borde); border-radius: 4px; }
+.opcion { flex-direction: row; align-items: center; gap: 0.5rem; min-height: 2.75rem; }
+.opcion input { width: 1.25rem; height: 1.25rem; }
+
+@media (min-width: 40rem) {
+  .cabecera { flex-direction: row; justify-content: space-between; }
+  h1 { font-size: 3.2rem; max-width: 18ch; }
+  .rejilla { grid-template-columns: repeat(2, 1fr); }
+  form { grid-template-columns: repeat(2, 1fr); }
+  .ancho { grid-column: 1 / -1; }
+}
+@media (min-width: 60rem) {
+  .rejilla { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tarjeta { animation: none; }
+}
 
